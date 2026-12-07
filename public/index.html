@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarPulse AI — Smart Academic Workspace</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand">🔥 ScholarPulse <span>AI</span></div>
+        <button id="themeBtn" class="icon-btn" title="Switch Light/Dark Theme">🌓</button>
+      </div>
+
+<!-- Ye poora INPUT STUDIO block sidebar se hata dein -->
+
+
+      <div class="menu-group">
+        <p class="menu-title">WORKSPACE VIEWS</p>
+        <button class="side-btn nav-tab active" data-tab="summary">🧠 Mind-Map & Notes</button>
+        <button class="side-btn nav-tab" data-tab="flashcards">🗂️ Smart Flashcards</button>
+        <button class="side-btn nav-tab" data-tab="quiz">🎯 Live Quiz & Analytics</button>
+        <button class="side-btn nav-tab" data-tab="viva">🎤 AI Viva Examiner</button>
+        <button class="side-btn nav-tab" data-tab="compare">🆚 Compare Topics</button>
+        <button class="side-btn nav-tab" data-tab="assignment">📑 Assignment Writer</button>
+        <button class="side-btn nav-tab" data-tab="resume">📄 AI Resume Builder</button>
+      </div>
+
+      <div class="menu-group">
+        <p class="menu-title">EXPORT & PDF TOOLS</p>
+        <button id="pptBtn" class="side-btn download-side">📊 Export PowerPoint</button>
+        <button id="downloadBtn" class="side-btn download-side">📥 Export Study Notes</button>
+        <button id="compressPdfBtn" class="side-btn download-side">🗜️ Compress Uploaded PDF</button>
+        <label for="mergePdfInput" class="side-btn download-side">📚 Merge Multiple PDFs</label>
+        <input type="file" id="mergePdfInput" accept="application/pdf" multiple class="hidden" />
+        <button id="clearBtn" class="side-btn danger-side">🗑️ Reset Workspace</button>
+        <input id="studentName" placeholder="👤 Your Name (PPT / Report)" class="name-input" />
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="hero-header">
+        <span class="pro-badge">✨ GEMINI 3.5 AI ENGINE</span>
+        <h1>AI Academic Command Center</h1>
+        <p>Transform lectures, PDFs, or photos into Mind-Maps, Slides, Flashcards, Mock Vivas, Assignments & Resumes</p>
+      </header>
+
+      <div class="input-card">
+        <div class="toolbar-row">
+          <div class="chips-row">
+            <span class="chip-label">Quick Try:</span>
+            <button class="topic-chip" data-topic="Multi-Cycle Datapath in Computer Architecture with diagrams">⚙️ Multi-Cycle Datapath</button>
+            <button class="topic-chip" data-topic="Operating System Deadlocks & Banker's Algorithm">🔒 OS Deadlocks</button>
+            <button class="topic-chip" data-topic="OSI 7 Layers Model & Protocols">🌐 OSI Model</button>
+          </div>
+          <select id="modeSelect" class="mode-select">
+            <option value="University Exam">🎓 Mode: University Exam</option>
+            <option value="Quick Revision">⚡ Mode: Quick Revision</option>
+            <option value="Viva & Interview">🎤 Mode: Viva Prep</option>
+          </select>
+        </div>
+
+        <p id="statusMsg" class="status-msg hidden"></p>
+        <textarea id="notesInput" rows="4" placeholder="Paste lecture notes, upload a PDF/Photo, or type a prompt (e.g., '20 slides on Multi-Cycle Datapath')..."></textarea>
+        <button id="generateBtn" class="generate-btn">🚀 Generate AI Study Workspace</button>
+        <div class="input-tools-bar">
+          <button id="sampleBtn" class="tool-pill-btn">✨ Sample Notes</button>
+          <label for="pdfInput" class="tool-pill-btn">📄 Upload Lecture PDF</label>
+          <input type="file" id="pdfInput" accept="application/pdf" class="hidden" />
+          <label for="imageInput" class="tool-pill-btn">🖼️ Upload Notes Photo</label>
+          <input type="file" id="imageInput" accept="image/*" class="hidden" />
+          <button id="micBtn" class="tool-pill-btn">🎤 Voice Prompt</button>
+        </div>
+      </div>
+
+      <div id="resultsSection" class="results-section hidden">
+        <div id="statsBar" class="stats-bar"></div>
+
+        <!-- TAB 1: MIND-MAP + SUMMARY + BILINGUAL TUTOR -->
+        <div id="summaryTab" class="tab-content">
+          <div class="card-box">
+            <h3>🗺️ Visual Concept Map</h3>
+            <div id="mindmapContainer" class="mindmap-flow"></div>
+          </div>
+
+          <div class="card-box" style="margin-top:18px;">
+            <div class="sec-header-row">
+              <h3>📝 Structured Lecture Blueprint</h3>
+              <input id="searchNotes" class="search-box" placeholder="🔍 Filter sections..." />
+            </div>
+            <div id="summaryList" class="summary-list"></div>
+          </div>
+
+          <div class="doubt-box">
+            <div class="doubt-top">
+              <h4>🤖 Interactive AI Doubt Tutor</h4>
+              <label class="toggle-label"><input type="checkbox" id="romanUrduToggle" /> Explain in Roman Urdu</label>
+            </div>
+            <div class="doubt-row">
+              <input id="doubtInput" placeholder="Ask any cross-question or concept doubt..." />
+              <button id="askDoubtBtn">Ask AI</button>
+            </div>
+            <p id="doubtAnswer" class="doubt-answer hidden"></p>
+          </div>
+        </div>
+
+        <!-- TAB 2: SMART FLASHCARDS WITH STAR FILTER -->
+        <div id="flashcardsTab" class="tab-content hidden">
+          <div class="fc-toolbar">
+            <input id="searchCards" class="search-box" placeholder="🔍 Search flashcards..." />
+            <button id="starFilterBtn" class="star-filter-btn">⭐ Show Starred Only (0)</button>
+          </div>
+          <div id="flashcardsGrid" class="flashcards-grid"></div>
+        </div>
+
+        <!-- TAB 3: TIMED QUIZ + LIVE CHART ANALYTICS -->
+        <div id="quizTab" class="tab-content card-box hidden">
+          <div class="quiz-header">
+            <div>
+              <h3>🎯 Timed Assessment</h3>
+              <div class="progress-track"><div id="quizProgress" class="progress-fill"></div></div>
+            </div>
+            <div>
+              <span id="timerText" class="timer-badge">⏱️ 05:00</span>
+              <span id="scoreBadge" class="score-badge">Score: 0 / 15</span>
+            </div>
+          </div>
+
+          <div id="analyticsPanel" class="analytics-panel hidden">
+            <div class="chart-wrap"><canvas id="resultChart"></canvas></div>
+            <div id="analyticsSummary" class="analytics-text"></div>
+          </div>
+
+          <div id="quizContainer"></div>
+        </div>
+
+        <!-- TAB 4: LIVE AI VIVA EXAMINER -->
+        <div id="vivaTab" class="tab-content card-box hidden">
+          <div class="sec-header-row">
+            <h3>🎤 Live AI Viva Examiner (Mock Viva Simulator)</h3>
+            <button id="startVivaBtn" class="mini-btn" style="padding:8px 14px; font-weight:700;">▶️ Start / Next Question</button>
+          </div>
+          <p style="color:#94a3b8; font-size:0.88rem; margin-bottom:14px;">AI acts as an external university examiner—answer by typing or mic and get instant marks & model answers.</p>
+
+          <div id="vivaQuestionBox" class="sec-card hidden">
+            <h4 id="vivaQuestionText">Examiner Question will appear here...</h4>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <input id="vivaAnswerInput" class="search-box" style="flex:1;" placeholder="Type your viva answer here..." />
+              <button id="vivaMicBtn" class="mini-btn" title="Speak Answer">🎙️</button>
+              <button id="submitVivaBtn" class="generate-btn" style="width:auto; margin-top:0; padding:10px 18px;">Submit Answer</button>
+            </div>
+          </div>
+
+          <div id="vivaFeedbackBox" class="doubt-box hidden"></div>
+        </div>
+
+        <!-- TAB 5: SMART CONCEPT COMPARISON MATRIX -->
+        <div id="compareTab" class="tab-content card-box hidden">
+          <h3>🆚 Side-by-Side Concept Comparison Matrix</h3>
+          <p style="color:#94a3b8; font-size:0.88rem; margin:6px 0 12px;">Generate exam-ready differentiation tables for 5-mark "Difference Between" questions.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input id="compAInput" class="search-box" style="flex:1;" placeholder="Concept A (e.g., Single-Cycle Datapath)" />
+            <input id="compBInput" class="search-box" style="flex:1;" placeholder="Concept B (e.g., Multi-Cycle Datapath)" />
+            <button id="compareBtn" class="generate-btn" style="width:auto; margin-top:0; padding:10px 20px;">⚡ Compare Now</button>
+          </div>
+          <div id="compareResult" class="hidden" style="margin-top:18px;"></div>
+        </div>
+
+<!-- TAB 6: 1-CLICK UNIVERSITY ASSIGNMENT WRITER -->
+        <div id="assignmentTab" class="tab-content card-box hidden">
+          <h3>📑 1-Click University Assignment & Lab Report Writer</h3>
+          <p style="color:#94a3b8; font-size:0.88rem; margin:6px 0 12px;">Generate a formal university assignment with Title Header, Abstract, Key Points, Architecture Diagram & References ready for PDF submission.</p>
+          
+          <div style="display:grid; grid-template-columns: 2fr 1fr; gap:10px;">
+            <input id="assignTitleInput" class="search-box" spellcheck="true" placeholder="Assignment Topic (e.g., Multi-Cycle Datapath)" />
+            <input id="assignCourseInput" class="search-box" spellcheck="true" placeholder="Course (e.g., Computer Architecture)" />
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-top:10px;">
+            <input id="assignStudentInput" class="search-box" placeholder="👤 Student Name" />
+            <input id="assignRollInput" class="search-box" placeholder="🆔 Roll No / Reg ID" />
+            <input id="assignTeacherInput" class="search-box" placeholder="👨‍🏫 Submitted To (Prof. Name)" />
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+            <button id="buildAssignBtn" class="generate-btn" style="margin-top:0; flex:1;">📝 Generate Academic Assignment</button>
+            <button id="copyAssignBtn" class="side-btn" style="width:auto; padding:12px 16px;">📋 Copy Text</button>
+            <button id="printAssignBtn" class="side-btn download-side" style="width:auto; padding:12px 18px;">🖨️ Save Assignment PDF</button>
+          </div>
+          <div id="assignmentPreview" class="resume-sheet hidden"></div>
+        </div>
+
+        <!-- TAB 7: AI RESUME BUILDER WITH PHOTO UPLOAD -->
+        <div id="resumeTab" class="tab-content card-box hidden">
+          <h3>📄 AI Professional Resume Builder</h3>
+          <p style="color:#94a3b8; font-size:0.9rem; margin:6px 0 12px;">Enter your details & optionally upload a profile photo — AI will craft an ATS-ready 1-page executive CV!</p>
+          <textarea id="resumeRawInput" rows="4" placeholder="Example: Ali Raza, BSCS student at KFUEIT, CGPA 3.75, Skills: HTML, CSS, JS, React, Node.js, Gemini API. Built ScholarPulse AI web app. Email: ali@gmail.com, Phone: 0300-1234567"></textarea>
+          
+          <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; align-items:center;">
+            <label for="resumePhotoInput" class="side-btn" style="width:auto; padding:12px 16px; border-color:#facc15; color:#facc15;">📷 Upload CV Photo</label>
+            <input type="file" id="resumePhotoInput" accept="image/*" class="hidden" />
+            <span id="photoStatus" style="font-size:0.82rem; color:#22c55e;"></span>
+            <button id="buildResumeBtn" class="generate-btn" style="margin-top:0; flex:1; min-width:180px;">✨ Build Pro Resume</button>
+            <button id="printResumeBtn" class="side-btn download-side" style="width:auto; padding:12px 18px;">🖨️ Save Resume as PDF</button>
+          </div>
+          
+          <div id="resumePreview" class="resume-sheet hidden"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -154,8 +154,6 @@ textarea { width: 100%; background: #0b1120; border: 1px solid #334155; border-r
 @media print {
   html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body * { visibility: hidden; }
-  body.print-assign #assignmentPreview, body.print-assign #assignmentPreview * { visibility: visible; }
-  body.print-assign #assignmentPreview { position: fixed; left: 0; top: 0; width: 100%; max-width: 100%; margin: 0; padding: 14mm 16mm; box-shadow: none; }
   body:not(.print-assign) #resumePreview, body:not(.print-assign) #resumePreview * { visibility: visible; }
   body:not(.print-assign) #resumePreview { position: fixed; left: 0; top: 0; width: 100%; max-width: 100%; margin: 0; padding: 14mm 16mm; box-shadow: none; }
 }
@@ -186,3 +184,31 @@ body.light .tool-pill-btn { background: #f8fafc; color: #1e293b; border-color: #
 .long-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.15); }
 
 .takeaway-box { background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; padding: 9px 12px; border-radius: 8px; font-size: 0.88rem; }
+
+/* ASSIGNMENT: cover page + proper multi-page print */
+.assign-cover { min-height: 220mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; border: 2px solid #0f766e; border-radius: 6px; padding: 30px; margin-bottom: 24px; page-break-after: always; break-after: page; }
+#assignmentPreview[contenteditable="true"]:focus { outline: 2px dashed #0f766e; outline-offset: 4px; }
+#assignmentPreview .res-sec-title { break-after: avoid; page-break-after: avoid; }
+#assignmentPreview p { orphans: 3; widows: 3; }
+
+@media print {
+  .no-print { display: none !important; }
+
+  body.print-assign .sidebar,
+  body.print-assign .hero-header,
+  body.print-assign .input-card,
+  body.print-assign .stats-bar,
+  body.print-assign .tab-content:not(#assignmentTab),
+  body.print-assign #assignmentTab > *:not(#assignmentPreview) { display: none !important; }
+
+  body.print-assign .main-content { padding: 0; max-width: 100%; }
+  body.print-assign #assignmentTab { background: none; border: 0; padding: 0; box-shadow: none; }
+  body.print-assign #assignmentPreview,
+  body.print-assign #assignmentPreview * { visibility: visible; }
+  body.print-assign #assignmentPreview {
+    position: static !important; width: 100%; max-width: 100%; margin: 0;
+    padding: 0; border: 0; box-shadow: none; border-radius: 0;
+    page: assign;
+  }
+}
+@page assign { size: A4 portrait; margin: 16mm 16mm 18mm; }

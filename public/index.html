@@ -18,9 +18,6 @@
         <button id="themeBtn" class="icon-btn" title="Switch Light/Dark Theme">🌓</button>
       </div>
 
-<!-- Ye poora INPUT STUDIO block sidebar se hata dein -->
-
-
       <div class="menu-group">
         <p class="menu-title">WORKSPACE VIEWS</p>
         <button class="side-btn nav-tab active" data-tab="summary">🧠 Mind-Map & Notes</button>
@@ -172,11 +169,11 @@
           <div id="compareResult" class="hidden" style="margin-top:18px;"></div>
         </div>
 
-<!-- TAB 6: 1-CLICK UNIVERSITY ASSIGNMENT WRITER -->
+        <!-- TAB 6: 1-CLICK UNIVERSITY ASSIGNMENT WRITER -->
         <div id="assignmentTab" class="tab-content card-box hidden">
-          <h3>📑 1-Click University Assignment & Lab Report Writer</h3>
+          <h3>📑 1-Click University Assignment Writer</h3>
           <p style="color:#94a3b8; font-size:0.88rem; margin:6px 0 12px;">Generate a formal university assignment with Title Header, Abstract, Key Points, Architecture Diagram & References ready for PDF submission.</p>
-          
+
           <div style="display:grid; grid-template-columns: 2fr 1fr; gap:10px;">
             <input id="assignTitleInput" class="search-box" spellcheck="true" placeholder="Assignment Topic (e.g., Multi-Cycle Datapath)" />
             <input id="assignCourseInput" class="search-box" spellcheck="true" placeholder="Course (e.g., Computer Architecture)" />
@@ -188,7 +185,12 @@
             <input id="assignTeacherInput" class="search-box" placeholder="👨‍🏫 Submitted To (Prof. Name)" />
           </div>
 
-          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; align-items:center;">
+            <select id="assignLevelSelect" class="mode-select" style="width:auto;">
+              <option value="standard">📄 Standard (~5-6 pages)</option>
+              <option value="short">⚡ Short (~3 pages)</option>
+              <option value="detailed">📚 Detailed (~8-10 pages)</option>
+            </select>
             <button id="buildAssignBtn" class="generate-btn" style="margin-top:0; flex:1;">📝 Generate Academic Assignment</button>
             <button id="copyAssignBtn" class="side-btn" style="width:auto; padding:12px 16px;">📋 Copy Text</button>
             <button id="printAssignBtn" class="side-btn download-side" style="width:auto; padding:12px 18px;">🖨️ Save Assignment PDF</button>
@@ -201,7 +203,7 @@
           <h3>📄 AI Professional Resume Builder</h3>
           <p style="color:#94a3b8; font-size:0.9rem; margin:6px 0 12px;">Enter your details & optionally upload a profile photo — AI will craft an ATS-ready 1-page executive CV!</p>
           <textarea id="resumeRawInput" rows="4" placeholder="Example: Ali Raza, BSCS student at KFUEIT, CGPA 3.75, Skills: HTML, CSS, JS, React, Node.js, Gemini API. Built ScholarPulse AI web app. Email: ali@gmail.com, Phone: 0300-1234567"></textarea>
-          
+
           <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; align-items:center;">
             <label for="resumePhotoInput" class="side-btn" style="width:auto; padding:12px 16px; border-color:#facc15; color:#facc15;">📷 Upload CV Photo</label>
             <input type="file" id="resumePhotoInput" accept="image/*" class="hidden" />
@@ -209,7 +211,7 @@
             <button id="buildResumeBtn" class="generate-btn" style="margin-top:0; flex:1; min-width:180px;">✨ Build Pro Resume</button>
             <button id="printResumeBtn" class="side-btn download-side" style="width:auto; padding:12px 18px;">🖨️ Save Resume as PDF</button>
           </div>
-          
+
           <div id="resumePreview" class="resume-sheet hidden"></div>
         </div>
       </div>
